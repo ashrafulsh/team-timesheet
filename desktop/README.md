@@ -39,8 +39,11 @@ chmod +x Team.Timesheet_*.AppImage && ./Team.Timesheet_*.AppImage
 
 **Windows** — run the downloaded `.msi` (or `.exe`) installer.
 
-**macOS** — open the `.dmg`, drag the app to Applications. Unsigned build,
-so on first launch: right-click the app → Open → Open. Or:
+**macOS** (Apple Silicon) — copy the Terminal command from the newest
+`macos-v*` release note and run it. It installs or updates the app and opens it.
+
+The `.dmg` also works, but the app is not notarized, so macOS blocks a copy
+downloaded in a browser. To allow it:
 
 ```bash
 xattr -dr com.apple.quarantine "/Applications/Team Timesheet.app"
