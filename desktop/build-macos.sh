@@ -5,8 +5,8 @@
 #   xcode-select --install
 #   Node.js 22+ (e.g. brew install node)
 #
-# The build is unsigned (no Apple Developer certificate). To open it on
-# another Mac: right-click the app -> Open -> Open, or clear quarantine:
+# The build is not notarized (no Apple Developer certificate). To open it on
+# another Mac, clear quarantine:
 #   xattr -dr com.apple.quarantine "/Applications/Team Timesheet.app"
 set -euo pipefail
 cd "$(dirname "$0")"

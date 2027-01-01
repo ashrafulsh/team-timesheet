@@ -67,12 +67,19 @@ jobs:
           tagName: ${{ steps.tag.outputs.tag }}
           releaseName: ${{ steps.tag.outputs.name }}
           releaseBody: |
-            macOS build (Apple Silicon): .dmg attached. Ad-hoc signed, not notarized
-            (no Apple Developer certificate), so macOS asks once on first launch.
+            macOS build (Apple Silicon). Paste this in Terminal to install or update, no macOS warning:
 
-            Install: open the .dmg and drag Team Timesheet into Applications. Open it once,
-            close the warning, then System Settings → Privacy & Security → "Open Anyway".
-            Or run `xattr -dr com.apple.quarantine "/Applications/Team Timesheet.app"`.
+            ```bash
+            curl -fL -o /tmp/team-timesheet.tar.gz "https://github.com/${{ github.repository }}/releases/download/${{ steps.tag.outputs.tag }}/Team.Timesheet_aarch64.app.tar.gz" &&
+            rm -rf "/Applications/Team Timesheet.app" &&
+            tar xzf /tmp/team-timesheet.tar.gz -C /Applications &&
+            open "/Applications/Team Timesheet.app"
+            ```
+
+            Your timesheet data is stored separately and is kept.
+
+            The .dmg also works, but the app is not notarized, so macOS blocks it on first
+            launch. To allow it, run `xattr -dr com.apple.quarantine "/Applications/Team Timesheet.app"`.
           releaseDraft: false
           prerelease: false
 
