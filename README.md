@@ -109,8 +109,14 @@ automated — every push builds fresh installers and keeps only the latest.
 ### Desktop (Windows / macOS / Linux)
 Download the latest installer for your OS from the [Releases](../../releases)
 page (`.deb`/`.AppImage`, `.msi`/`.exe`, or `.dmg`) and install normally.
-macOS builds are unsigned — right-click → Open the first time to bypass
-Gatekeeper.
+
+On macOS (Apple Silicon), copy the Terminal command from the newest `macos-v*`
+release note instead. The app is not notarized, so macOS blocks a `.dmg`
+downloaded in a browser until you run:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Team Timesheet.app"
+```
 
 ### Android
 Download the debug APK from [Releases](../../releases) and install via
